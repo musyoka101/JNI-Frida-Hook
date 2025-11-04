@@ -246,7 +246,11 @@ export function getJNIFunctionAdress(jnienv_addr,func_name){
     
     // console.log("offset : 0x" + offset.toString(16))
     
-    return Memory.readPointer(jnienv_addr.add(offset))
+    // Frida >=12: NativePointer objects now use .readPointer() method directly.
+    // Old: Memory.readPointer(ptr)
+    // New: ptr.readPointer()
+    // See: https://frida.re/docs/javascript-api/#nativepointer
+    return jnienv_addr.add(offset).readPointer()
 }
 
 
